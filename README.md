@@ -1,0 +1,2 @@
+# Student-Assessment-and-Performance-Tracker
+The Student Assessment and Performance Tracker is a web-based application designed to help educators and administrators manage, assess, and analyze student performance efficiently. The system allows for secure user authentication, student record management, assessment tracking, and performance visualization.
