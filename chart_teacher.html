@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="text-center mb-4">
+    <h3 class="fw-bold">Teacher Analytics</h3>
+    <p class="text-muted mb-3">Select a student to view their progress</p>
+</div>
+
+<div class="d-flex justify-content-center mb-4">
+    <form method="POST" class="d-flex gap-2 align-items-center">
+        <select id="studentSelect" name="student_id" class="form-select form-select-sm">
+            <option value="" disabled selected>-- Choose a student --</option>
+            {% for s in students.itertuples() %}
+                <option value="{{ s.id }}" {% if selected_student == s.id|string %}selected{% endif %}>{{ s.username }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit" class="btn btn-primary btn-sm">View</button>
+    </form>
+</div>
+
+{% if chart_url %}
+<div class="card shadow-sm p-3 mx-auto" style="max-width:500px; border-radius:12px;">
+    <h6 class="text-center fw-bold mb-2">Performance Chart</h6>
+    <img src="data:image/png;base64,{{ chart_url }}" class="img-fluid rounded" alt="Student Chart">
+</div>
+{% elif selected_student %}
+<div class="alert alert-warning text-center mx-auto" role="alert" style="max-width: 400px;">
+    No grades available for the selected student.
+</div>
+{% endif %}
+
+<style>
+.card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+</style>
+
+{% endblock %}

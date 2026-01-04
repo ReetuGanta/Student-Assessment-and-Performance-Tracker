@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="d-flex justify-content-center align-items-center" style="min-height: 70vh;">
+    <div class="card shadow-lg p-4" style="width: 100%; max-width: 450px; border-radius: 15px;">
+        <div class="text-center mb-4">
+            <h2 class="fw-bold">Sign Up</h2>
+            <p class="text-muted">Create your account to start tracking grades</p>
+        </div>
+
+        <form method="POST" action="/signup">
+            <div class="mb-3">
+                <input type="text" name="username" placeholder="Username" class="form-control form-control-lg" required>
+            </div>
+            <div class="mb-3">
+                <input type="email" name="email" placeholder="Email" class="form-control form-control-lg" required>
+            </div>
+            <div class="mb-3">
+                <input type="password" name="password" placeholder="Password" class="form-control form-control-lg" required>
+            </div>
+            <div class="mb-3">
+                <label for="role" class="form-label fw-bold">Register as:</label>
+                <select name="role" class="form-select form-select-lg" required>
+                    <option value="student">Student</option>
+                    <option value="teacher">Teacher</option>
+                </select>
+            </div>
+            <div class="d-grid mb-3">
+                <button type="submit" class="btn btn-success btn-lg">Register</button>
+            </div>
+        </form>
+
+        <p class="text-center text-muted mb-0">
+            Already have an account? <a href="/login" class="text-decoration-none">Login here</a>
+        </p>
+    </div>
+</div>
+
+{% endblock %}

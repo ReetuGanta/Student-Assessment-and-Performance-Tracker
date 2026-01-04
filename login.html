@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="d-flex justify-content-center align-items-center" style="min-height: 70vh;">
+    <div class="card shadow-lg p-4" style="width: 100%; max-width: 400px; border-radius: 15px;">
+        <div class="text-center mb-4">
+            <h2 class="fw-bold">Login</h2>
+            <p class="text-muted">Enter your credentials to access your account</p>
+        </div>
+
+        <form method="POST" action="/login">
+            <div class="mb-3">
+                <input type="email" name="email" placeholder="Email" class="form-control form-control-lg" required>
+            </div>
+            <div class="mb-3">
+                <input type="password" name="password" placeholder="Password" class="form-control form-control-lg" required>
+            </div>
+            <div class="d-grid mb-3">
+                <button type="submit" class="btn btn-primary btn-lg">Login</button>
+            </div>
+        </form>
+
+        {% if error %}
+            <div class="alert alert-danger text-center" role="alert">
+                {{ error }}
+            </div>
+        {% endif %}
+
+        <p class="text-center text-muted mb-0">
+            Don't have an account? <a href="/signup" class="text-decoration-none">Sign up here</a>
+        </p>
+    </div>
+</div>
+
+{% endblock %}

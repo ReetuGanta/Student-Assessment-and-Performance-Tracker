@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="text-center mb-4">
+    <h2 class="display-6">Grades</h2>
+    {% if role == "teacher" %}
+        <p class="lead">Enter or update student grades below.</p>
+    {% else %}
+        <p class="lead">View your grades and feedback.</p>
+    {% endif %}
+</div>
+
+{% if role == "teacher" %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <form method="post">
+                    <div class="mb-3">
+                        <label for="student_id" class="form-label">Select Student</label>
+                        <select id="student_id" name="student_id" class="form-select" required>
+                            <option value="">-- Choose Student --</option>
+                            {% for s in students %}
+                                <option value="{{ s.id }}">{{ s.username }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="subject" class="form-label">Subject</label>
+                        <input type="text" id="subject" name="subject" placeholder="Subject" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="grade" class="form-label">Grade</label>
+                        <input type="number" step="0.1" id="grade" name="grade" placeholder="Grade" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="feedback" class="form-label">Feedback</label>
+                        <textarea id="feedback" name="feedback" placeholder="Feedback" class="form-control" rows="3"></textarea>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary btn-block">Save Grade</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% else %}
+<!-- Student view -->
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                {% if grades %}
+                    <table class="table table-hover table-striped">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Subject</th>
+                                <th>Grade</th>
+                                <th>Feedback</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for g in grades %}
+                                <tr>
+                                    <td>{{ g.subject }}</td>
+                                    <td>{{ g.grade }}</td>
+                                    <td>{{ g.feedback }}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                {% else %}
+                    <p class="text-center text-muted">No grades available yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<div class="mt-4 text-center">
+    <a href="/dashboard" class="btn btn-secondary">Back to Dashboard</a>
+</div>
+
+<style>
+.card {
+    border-radius: 12px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+h2.display-6 {
+    color: #2c3e50;
+}
+p.lead {
+    color: #34495e;
+}
+</style>
+
+{% endblock %}

@@ -1,0 +1,4 @@
+Flask==2.3.5
+Flask-Bcrypt==1.0.1
+pandas==2.1.1
+matplotlib==3.8.2
